@@ -1,0 +1,40 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved. */
+/* ActionMeshV2 demo: small touches on Gradio's own components; no fixed page height (the
+   Space shows the app in an iframe that grows with its content). */
+
+/* Centred, at most 1320 px wide (the Space's page can be much wider). */
+.gradio-container {
+  width: 100% !important; max-width: 1320px !important; margin: 0 auto !important;
+}
+footer { display: none !important; }
+
+/* Header */
+#amv2-header { padding: 0 !important; }
+.amv2-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.amv2-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.amv2-name { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.amv2-v2 { color: #4c9c80; }  /* the mint "V2", as on the project page */
+.amv2-tagline { color: var(--body-text-color-subdued); font-size: 15px; }
+.amv2-links { display: flex; gap: 8px; }
+.amv2-links a {
+  padding: 6px 16px; border-radius: 999px; background: var(--primary-500);
+  color: white !important; text-decoration: none; font-size: 14px; font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); transition: background 0.15s;
+}
+.amv2-links a:hover { background: var(--primary-600); }
+
+/* Example tiles (Gradio's own style) are twice as wide as high: the video, "+" and the
+   mesh. The gallery shows up to 3 rows and scrolls beyond (fewer tiles: it shrinks to
+   them). */
+#amv2-gallery .thumbnail-item { aspect-ratio: 2 / 1 !important; }
+#amv2-gallery, #amv2-gallery .gallery-container {
+  height: auto !important; min-height: 0 !important; max-height: none !important;
+}
+#amv2-gallery .grid-wrap {
+  height: auto !important; min-height: 0 !important; max-height: 390px !important;
+  overflow-y: auto !important;
+}
+#amv2-estimate, #amv2-summary, .amv2-note, #amv2-footer {
+  color: var(--body-text-color-subdued); font-size: 13px;
+}
+#amv2-estimate { text-align: center; }
